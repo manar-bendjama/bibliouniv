@@ -1,0 +1,81 @@
+/* ===== 1. Base ===== */
+:root {
+    --brun: #7d3c37; --fonce: #3d1c1a; --beige: #f1e2cc; --creme: #fdf0dd;
+    --texte: #2b2220; --doux: #6f615d; --ligne: #eadfd2;
+    --marge: max(5vw, calc((100vw - 72rem) / 2));
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--texte); font: 1rem/1.6 'Plus Jakarta Sans', sans-serif; }
+h1, h2, h3 { color: var(--fonce); line-height: 1.2; font-weight: 800; }
+h2 { font-size: 1.7rem; margin: 0 0 1.5rem; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #a54c08; outline-offset: 3px; }
+main > section { padding: 4rem var(--marge); }
+.bouton { display: inline-block; border: 0; border-radius: 8px; padding: .6rem 1.2rem; background: var(--brun); color: #fff; font: 600 .95rem 'Plus Jakarta Sans', sans-serif; text-align: center; cursor: pointer; }
+.bouton:hover { background: var(--fonce); }
+
+/* ===== 2. En-tête et pied ===== */
+.entete, .pied { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--marge); border-block: 1px solid var(--ligne); }
+.logo { font-size: 1.35rem; font-weight: 800; color: var(--fonce); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; font-weight: 600; font-size: .95rem; }
+nav a:not(.bouton):hover { color: var(--brun); text-decoration: underline; text-underline-offset: 8px; }
+.pied { color: var(--doux); }
+
+/* ===== 3. Accueil (photo : assets/img/library.jpg) ===== */
+main > .accueil { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); margin: 1rem 0; }
+.pastille { display: inline-block; margin: 0; padding: .25rem .9rem; border-radius: 99px; background: #dbe2f7; color: #24346b; font-size: .85rem; font-weight: 600; }
+.recherche { display: flex; gap: .6rem; margin: 1.8rem 0 1rem; }
+.recherche input { flex: 1; min-width: 0; border: 1px solid var(--ligne); border-radius: 8px; background: var(--creme); padding: .8rem 1rem; font: inherit; }
+.note { color: var(--doux); font-size: .9rem; }
+.photo { min-height: 24rem; border-radius: 16px; background: url('../img/library.jpg') center / cover, var(--beige); box-shadow: 0 20px 40px -20px #3d1c1a66; }
+
+/* ===== 4. Catégories ===== */
+main > .disciplines { background: var(--beige); }
+.disciplines ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.disciplines a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 1.2rem; background: #fff; border-radius: 12px; }
+.disciplines b { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 8px; color: #fff; margin-bottom: .8rem; }
+.disciplines span { color: var(--doux); font-size: .85rem; }
+
+/* ===== 5. Cartes des livres ===== */
+main > .nouveautes { background: var(--creme); }
+.livres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.livres li { display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px -18px #3d1c1a80; transition: transform .2s; }
+.livres li:hover { transform: translateY(-5px); }
+.cadre { display: flex; justify-content: center; padding: 1.8rem; background: #e6e2dc; }
+.couverture { width: 9.5rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px 8px 8px 3px; box-shadow: inset 7px 0 0 #0003, 8px 12px 18px -8px #0007; }
+span.couverture { display: grid; place-items: center; padding: 1rem; color: #fff; text-align: center; font-weight: 600; overflow-wrap: anywhere; }
+.infos { display: flex; flex: 1; flex-direction: column; padding: 1.2rem; }
+.infos h3 { margin: .8rem 0 0; font-size: 1.05rem; }
+.infos p { margin: .2rem 0 1rem; color: var(--doux); font-size: .9rem; }
+.infos .bouton { margin-top: auto; }
+.infos .etiquettes { display: flex; justify-content: space-between; gap: .5rem; margin: 0; font-size: .75rem; font-weight: 600; }
+.etiquettes span { padding: .15rem .7rem; border-radius: 99px; background: #fbe4e1; color: var(--brun); }
+.etiquettes .oui { background: #dcf3e4; color: #1d6b3d; }
+.etiquettes .non { background: #fde0e0; color: #b01818; }
+.couleur-0 { background: #7d3c37; }
+.couleur-1 { background: #24466b; }
+.couleur-2 { background: #2f5f50; }
+.couleur-3 { background: #a54c08; }
+.couleur-4 { background: #4a4266; }
+
+/* ===== 6. Étapes et horaires ===== */
+.parcours ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 0; padding: 0; list-style-position: inside; }
+.parcours li { border: 1px solid var(--ligne); border-radius: 12px; padding: 1.3rem; font-weight: 800; color: var(--brun); }
+.parcours h3 { margin: .5rem 0; }
+.parcours p { margin: 0; color: var(--doux); font-weight: 400; }
+main > .horaires { background: var(--beige); padding-block: 2.5rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 2rem; margin: 0; }
+dd { margin: 0; }
+
+/* ===== 7. Tablette et téléphone ===== */
+@media (max-width: 900px) {
+    main > .accueil { grid-template-columns: 1fr; }
+    .disciplines ul, .livres { grid-template-columns: repeat(2, 1fr); }
+    .parcours ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .livres { grid-template-columns: 1fr; }
+    .recherche { flex-direction: column; }
+    .photo { min-height: 14rem; }
+}
