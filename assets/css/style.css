@@ -79,3 +79,12 @@ dd { margin: 0; }
     .recherche { flex-direction: column; }
     .photo { min-height: 14rem; }
 }
+
+/* ===== 8. Formulaires ===== */
+main > .formulaire { max-width: 32rem; margin: 0 auto; padding-inline: 1.5rem; }
+.formulaire form { display: flex; flex-direction: column; }
+.formulaire label { margin-top: .8rem; font-weight: 600; font-size: .9rem; }
+.formulaire input { border: 1px solid var(--ligne); border-radius: 8px; background: var(--creme); padding: .7rem .9rem; font: inherit; }
+.formulaire .bouton { margin-top: 1.5rem; }
+.erreur { color: #b01818; }
+.succes { color: #1d6b3d; }
