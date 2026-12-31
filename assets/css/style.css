@@ -200,3 +200,10 @@ main > .tableau { padding-top: 1.5rem; }
 .modifier { border: 1px solid var(--brun); border-radius: 8px; color: var(--brun); padding: .4rem 1rem; font-weight: 600; font-size: .9rem; }
 .modifier:hover { background: var(--brun); color: #fff; }
 @media (max-width: 700px) { .ajout { grid-template-columns: 1fr; } }
+
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background: #fff; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.grille label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.grille input, .grille select, .grille textarea { min-width: 0; border: 1px solid var(--ligne); border-radius: 8px; background: var(--creme); padding: .6rem .8rem; font: inherit; }
+.grille .large, .grille .bouton { grid-column: 1 / -1; }
+.grille .bouton { justify-self: start; }
+@media (max-width: 800px) { .grille { grid-template-columns: 1fr; } }
