@@ -207,3 +207,6 @@ main > .tableau { padding-top: 1.5rem; }
 .grille .large, .grille .bouton { grid-column: 1 / -1; }
 .grille .bouton { justify-self: start; }
 @media (max-width: 800px) { .grille { grid-template-columns: 1fr; } }
+
+button.modifier { background: #fff; cursor: pointer; font-family: inherit; }
+button.modifier:hover { background: var(--brun); }
