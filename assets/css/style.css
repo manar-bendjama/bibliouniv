@@ -183,3 +183,5 @@ main > .bienvenue { background: var(--creme); color: var(--texte); padding-block
 .bienvenue p { color: var(--doux); }
 .bienvenue .bouton { background: var(--brun); color: #fff; }
 main > .tableau { padding-top: 1.5rem; }
+
+.formulaire textarea { border: 1px solid var(--ligne); border-radius: 8px; background: var(--creme); padding: .7rem .9rem; font: inherit; resize: vertical; }
