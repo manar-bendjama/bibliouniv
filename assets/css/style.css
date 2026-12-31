@@ -193,3 +193,10 @@ main > .tableau { padding-top: 1.5rem; }
 /* Graphique */
 .graphique { box-shadow: 0 16px 32px -24px #3d1c1a99; border-top: 4px solid var(--brun); }
 .graphique h2 { font-size: 1.25rem; }
+
+/* ===== 16. Gestion (ajout et actions) ===== */
+.ajout { margin-bottom: 1.5rem; grid-template-columns: 1fr 2fr auto; }
+.actions { display: flex; gap: .5rem; align-items: center; }
+.modifier { border: 1px solid var(--brun); border-radius: 8px; color: var(--brun); padding: .4rem 1rem; font-weight: 600; font-size: .9rem; }
+.modifier:hover { background: var(--brun); color: #fff; }
+@media (max-width: 700px) { .ajout { grid-template-columns: 1fr; } }
