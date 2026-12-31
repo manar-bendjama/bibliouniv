@@ -135,3 +135,51 @@ main { flex: 1; }
 .pagination button { min-width: 2.6rem; height: 2.6rem; border: 1px solid var(--brun); border-radius: 8px; background: #fff; color: var(--brun); font: 600 1rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
 .pagination button.actif { background: var(--brun); color: #fff; }
 @media (max-width: 700px) { .filtres { grid-template-columns: 1fr; } }
+
+/* ===== 11. Fiche détaillée ===== */
+main > .fiche { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start; }
+.fiche .cadre { border-radius: 14px; padding-block: 3rem; }
+.fiche h1 { margin-top: 0; }
+.fiche dt { color: var(--doux); }
+.fiche dd { font-weight: 600; }
+.bouton:disabled { opacity: .5; cursor: default; }
+@media (max-width: 700px) { main > .fiche { grid-template-columns: 1fr; } }
+
+/* ===== 12. Compteurs avec icônes et réservations ===== */
+.compteurs li { position: relative; overflow: hidden; box-shadow: 0 14px 28px -18px #000a; }
+.compteurs li::after { content: ""; position: absolute; width: 9rem; height: 9rem; right: -2.5rem; bottom: -3.5rem; border-radius: 50%; background: #ffffff1c; }
+.compteurs svg { float: right; width: 3.4rem; height: 3.4rem; padding: .75rem; border-radius: 50%; background: #ffffff26; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.c-bleu { background: linear-gradient(135deg, #1b3553, #356a9e); }
+.c-ambre { background: linear-gradient(135deg, #8a3d05, #d0751f); }
+.c-rouge { background: linear-gradient(135deg, #8f1010, #d63b3b); }
+.c-vert { background: linear-gradient(135deg, #22493d, #3f8a6f); }
+.prets.attente { margin-bottom: 2.5rem; }
+.prets.attente li { border-left-color: #a54c08; align-items: center; }
+.annuler { border: 1px solid #b01818; border-radius: 8px; background: #fff; color: #b01818; padding: .4rem 1rem; font: 600 .9rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.annuler:hover { background: #b01818; color: #fff; }
+
+/* ===== 13. Sous-menu et tableaux ===== */
+.sousmenu { display: flex; flex-wrap: wrap; gap: .5rem; padding: .8rem var(--marge); background: #fff; border-bottom: 1px solid var(--ligne); font-weight: 600; font-size: .95rem; }
+.sousmenu a { padding: .4rem 1rem; border-radius: 99px; }
+.sousmenu a:hover, .sousmenu a.actif { background: var(--beige); color: var(--brun); }
+.defile { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; background: #fff; }
+.table th, .table td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--ligne); }
+.table th { background: var(--fonce); color: #fff; }
+.table tr.tard td { background: #fde8e8; color: #b01818; }
+
+/* Compteurs : blanc plus discret et effet au survol */
+.compteurs svg { background: #ffffff14; stroke: #ffffffcc; transition: transform .25s; }
+.compteurs li::after { background: #ffffff0d; }
+.compteurs li { transition: transform .25s, box-shadow .25s; }
+.compteurs li:hover { transform: translateY(-8px); box-shadow: 0 22px 30px -14px #3d1c1a99; }
+.compteurs li:hover svg { transform: scale(1.12) rotate(-6deg); }
+
+/* ===== 14. Espace étudiant : un seul fond clair sous la navigation ===== */
+.sousmenu { background: var(--creme); border-bottom: 0; padding-block: 1.2rem 0; }
+.sousmenu a.actif, .sousmenu a:hover { background: var(--brun); color: #fff; }
+main > .bienvenue { background: var(--creme); color: var(--texte); padding-block: 1.8rem .5rem; }
+.bienvenue h1 { color: var(--fonce); font-size: 2.2rem; }
+.bienvenue p { color: var(--doux); }
+.bienvenue .bouton { background: var(--brun); color: #fff; }
+main > .tableau { padding-top: 1.5rem; }
