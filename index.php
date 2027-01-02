@@ -7,7 +7,7 @@ $livres = $pdo->query(
      FROM livres l
      JOIN categories c ON c.id = l.categorie_id
      ORDER BY l.date_ajout DESC, l.id DESC
-     LIMIT 6'
+     LIMIT 4'
 )->fetchAll();
 
 // Chiffres affichés sur la page d'accueil
@@ -25,76 +25,79 @@ $categories = $pdo->query(
 
 $titrePage = 'BiblioUniv, la bibliothèque de la faculté';
 require 'includes/header.php';
-?>
 
-<section class="accueil">
-    <div>
-        <p class="pastille">Portail académique de la faculté</p>
-        <h1>Votre bibliothèque universitaire, accessible partout.</h1>
-        <p>Consultez le catalogue, réservez vos ouvrages en ligne et suivez vos emprunts depuis votre espace étudiant.</p>
-        <form class="recherche" action="catalogue.php" method="get">
-            <input type="search" name="q" placeholder="Titre, auteur ou ISBN" aria-label="Rechercher un livre">
+$vedette = $livres[0] ?? null;          // le tout dernier livre
+$autres = array_slice($livres, 1);
+
+// Affiche la couverture d'un livre (image, ou couverture colorée)
+function couverture(array $l): string
+{
+    if ($l['couverture']) {
+        return '<img class="couverture" src="assets/uploads/' . htmlspecialchars($l['couverture']) . '" alt="">';
+    }
+    return '<span class="couverture couleur-' . ($l['categorie_id'] % 5) . '">' . htmlspecialchars($l['titre']) . '</span>';
+}
+?>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+
+<section class="a-tete">
+    <div class="a-banniere">
+        <h1>Bienvenue à BiblioUniv</h1>
+        <p class="a-devise">Votre espace de savoir, de recherche et de découverte.</p>
+        <form class="a-recherche" action="catalogue.php" method="get">
+            <input type="search" name="q" placeholder="Rechercher un livre, un auteur ou un ISBN" aria-label="Rechercher un livre">
             <button class="bouton" type="submit">Rechercher</button>
         </form>
-        <p class="note"><?= (int) $stats['titres'] ?> titres au catalogue, <?= (int) $stats['disponibles'] ?> exemplaires disponibles</p>
+         <div class="rapide">
+    <span>Accès rapide :</span>
+    <?php foreach (array_slice($categories, 0, 4) as $cat): ?>
+        <a href="catalogue.php?categorie=<?= (int) $cat['id'] ?>"><?= htmlspecialchars($cat['nom']) ?></a>
+    <?php endforeach; ?>
+</div>
     </div>
-    <div class="photo" role="img" aria-label="Salle de lecture"></div>
 </section>
 
-<section class="disciplines">
-    <h2>Nos catégories</h2>
+<section class="a-categories">
+    <h2>Explorez nos catégories</h2>
+    <?php
+    $icones = ['M4 5h16v11H4zM2 20h20', 'M17 5H7l6 7-6 7h10', 'M9 3h6M10 3v6l-5 10h14L14 9V3',
+               'M3 17l6-6 4 4 8-8M15 7h6v6', 'M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v13'];
+    ?>
     <ul>
         <?php foreach ($categories as $cat): ?>
         <li><a href="catalogue.php?categorie=<?= (int) $cat['id'] ?>">
-            <b class="couleur-<?= $cat['id'] % 5 ?>"><?= htmlspecialchars(mb_substr($cat['nom'], 0, 1)) ?></b>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $icones[($cat['id'] - 1) % 5] ?>"/></svg>
             <strong><?= htmlspecialchars($cat['nom']) ?></strong>
-            <span><?= (int) $cat['total'] ?> titres</span>
+            <span>Découvrir (<?= (int) $cat['total'] ?>)</span>
         </a></li>
         <?php endforeach; ?>
     </ul>
 </section>
 
-<section class="nouveautes">
-    <h2>Les derniers livres ajoutés</h2>
-    <ul class="livres">
-        <?php foreach ($livres as $livre): $dispo = $livre['nb_disponibles'] > 0; ?>
+<section class="a-livres">
+    <h2>Nos derniers livres</h2>
+    <ul>
+        <?php foreach ($livres as $l): ?>
         <li>
-            <div class="cadre">
-                <?php if ($livre['couverture']): ?>
-                    <img class="couverture" src="assets/uploads/<?= htmlspecialchars($livre['couverture']) ?>" alt="">
-                <?php else: ?>
-                    <span class="couverture couleur-<?= $livre['categorie_id'] % 5 ?>" aria-hidden="true"><?= htmlspecialchars($livre['titre']) ?></span>
-                <?php endif; ?>
-            </div>
-            <div class="infos">
-                <p class="etiquettes">
-                    <span><?= htmlspecialchars($livre['categorie']) ?></span>
-                    <span class="<?= $dispo ? 'oui' : 'non' ?>"><?= $dispo ? 'Disponible' : 'Indisponible' ?></span>
-                </p>
-                <h3><?= htmlspecialchars($livre['titre']) ?></h3>
-                <p><?= htmlspecialchars($livre['auteur']) ?></p>
-                <a class="bouton" href="livre.php?id=<?= (int) $livre['id'] ?>">Voir les détails</a>
+            <div class="a-image"><?= couverture($l) ?></div>
+            <div class="a-infos">
+                <small><?= htmlspecialchars($l['categorie']) ?></small>
+                <h3><?= htmlspecialchars($l['titre']) ?></h3>
+                <p><?= htmlspecialchars($l['auteur']) ?></p>
+                <a href="livre.php?id=<?= (int) $l['id'] ?>">Voir les détails &#8594;</a>
             </div>
         </li>
         <?php endforeach; ?>
     </ul>
 </section>
 
-<section class="parcours">
-    <h2>Comment emprunter</h2>
+<section class="a-etapes">
+    <h2>Comment emprunter ?</h2>
     <ol>
-        <li><h3>Réservez</h3><p>Trois réservations ou emprunts en cours au maximum.</p></li>
-        <li><h3>Attendez la validation</h3><p>Tant que la réservation est « En attente », vous pouvez l’annuler.</p></li>
-        <li><h3>Lisez, puis rendez</h3><p>Le prêt dure 14 jours. Un retard bloque les nouvelles réservations.</p></li>
+        <li><b>1</b><h3>Réservez</h3><p>Choisissez un livre disponible. Trois réservations ou emprunts au maximum.</p></li>
+        <li><b>2</b><h3>Attendez la validation</h3><p>Tant que la réservation est en attente, vous pouvez l’annuler.</p></li>
+        <li><b>3</b><h3>Lisez, puis rendez</h3><p>Le prêt dure 14 jours. Un retard bloque les nouvelles réservations.</p></li>
     </ol>
-</section>
-
-<section class="horaires">
-    <h2>Horaires</h2>
-    <dl>
-        <dt>Dimanche à jeudi</dt><dd>de 8 h 30 à 16 h 30</dd>
-        <dt>Vendredi et samedi</dt><dd>fermée</dd>
-    </dl>
 </section>
 
 <?php require 'includes/footer.php'; ?>

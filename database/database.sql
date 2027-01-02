@@ -69,7 +69,7 @@ CREATE TABLE messages (
     lu TINYINT(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB;
 
--- Donnees de test --
+-- ===== Donnees de test =====
 -- Mot de passe admin : Admin123!   |   etudiants : Etudiant123!
 INSERT INTO utilisateurs (id, nom, prenom, matricule, groupe, email, mot_de_passe, role) VALUES
 (1,'Admin','Biblio','ADM001',NULL,'admin@bibliouniv.test','$2y$10$NBs3H0vNHD5jfNkDbcRMWu9ZyKGZ76PL3AQdZBjuonZJG/NpumNPe','admin'),
@@ -119,3 +119,31 @@ INSERT INTO emprunts (utilisateur_id, livre_id, date_emprunt, date_retour_prevue
 INSERT INTO reservations (utilisateur_id, livre_id) VALUES
 (4,2),
 (6,3);
+
+-- Associe les 20 images aux 20 livres de test
+UPDATE livres SET couverture = CONCAT('couv_', LPAD(id, 2, '0'), '.jpg')
+WHERE id <= 20 AND couverture IS NULL;
+
+-- ===== Livres et couvertures réels =====
+UPDATE livres SET titre='Data Structures and Algorithms in C++ (2e édition)', auteur='M. T. Goodrich, R. Tamassia, D. Mount', editeur='Wiley', annee=2011, resume='Structures de données et algorithmes expliqués en C++.', couverture='couv_01.jpg' WHERE id=1;
+UPDATE livres SET titre='Concise Guide to Databases (2e édition)', auteur='K. Domdouzis, P. Lake, P. Crowther', editeur='Springer', annee=2021, resume='Introduction pratique aux bases de données.', couverture='couv_02.jpg' WHERE id=2;
+UPDATE livres SET titre='Pro PHP Programming', auteur='P. MacIntyre, B. Danchilla, M. Gogala, A. MacDonald', editeur='Apress', annee=2011, resume='Programmation PHP avancée.', couverture='couv_03.jpg' WHERE id=3;
+UPDATE livres SET titre='Basics of Computer Networks', auteur='V. A. Ujagare, P. K. Kadbe, V. M. Rohokale', editeur=NULL, annee=NULL, resume='Les notions de base des réseaux informatiques.', couverture='couv_04.jpg' WHERE id=4;
+UPDATE livres SET titre='Business Mathematics: A Collegiate Approach (9e édition)', auteur='N. W. Roueche, V. H. Graves, M. D. Tuttle', editeur=NULL, annee=NULL, resume='Mathématiques appliquées à la gestion.', couverture='couv_05.jpg' WHERE id=5;
+UPDATE livres SET titre='Physics (4e édition)', auteur='James S. Walker', editeur=NULL, annee=NULL, resume='Cours général de physique.', couverture='couv_09.jpg' WHERE id=9;
+UPDATE livres SET titre='Introduction aux sciences économiques', auteur='O. Gossner, J.-B. Michau, V. Rollet', editeur='Economica', annee=NULL, resume='Les bases de la science économique.', couverture='couv_13.jpg' WHERE id=13;
+UPDATE livres SET titre='La Comptabilité pour les Nuls', auteur='Laurence Thibault-Le Gallo', editeur=NULL, annee=NULL, resume='Les mécanismes comptables de base.', couverture='couv_14.jpg' WHERE id=14;
+UPDATE livres SET titre='Project Management Practice Guide', auteur='David A. Cohen', editeur=NULL, annee=NULL, resume='Guide pratique de la gestion de projet.', couverture='couv_15.jpg' WHERE id=15;
+UPDATE livres SET titre='Digital Marketing Strategy (2e édition)', auteur='Simon Kingsnorth', editeur='Kogan Page', annee=NULL, resume='Une approche intégrée du marketing en ligne.', couverture='couv_16.jpg' WHERE id=16;
+UPDATE livres SET titre='Grammaire française expliquée', auteur='G. Galichet, L. Chatelain, R. Galichet', editeur='Charles-Lavauzelle', annee=NULL, resume='De la grammaire à l’art d’écrire.', couverture='couv_17.jpg' WHERE id=17;
+UPDATE livres SET titre='Technical English: Vocabulary and Grammar', auteur='Nick Brieger, Alison Pohl', editeur='Summertown Publishing', annee=NULL, resume='Vocabulaire et grammaire de l’anglais technique.', couverture='couv_18.jpg' WHERE id=18;
+UPDATE livres SET titre='Rédigeons par l’observation', auteur='J. Palmero, A. Félix', editeur='Hachette', annee=NULL, resume='Résumé de lecture, vocabulaire et paragraphe.', couverture='couv_19.jpg' WHERE id=19;
+UPDATE livres SET titre='The Merriam-Webster Dictionary', auteur='Merriam-Webster', editeur='Merriam-Webster', annee=NULL, resume='Dictionnaire de la langue anglaise.', couverture='couv_20.jpg' WHERE id=20;
+
+-- ===== Six autres livres =====
+UPDATE livres SET titre='Dualité en algèbre linéaire', auteur='Dany-Jack Mercier', editeur=NULL, annee=NULL, resume='La dualité en algèbre linéaire.', couverture='couv_06.jpg' WHERE id=6;
+UPDATE livres SET titre='Introduction to Probability (2e édition)', auteur='J. K. Blitzstein, J. Hwang', editeur='CRC Press', annee=NULL, resume='Introduction à la théorie des probabilités.', couverture='couv_07.jpg' WHERE id=7;
+UPDATE livres SET titre='Statistics (2e édition)', auteur='E. Narayanan Nadar', editeur='PHI', annee=NULL, resume='Les méthodes de base de la statistique.', couverture='couv_08.jpg' WHERE id=8;
+UPDATE livres SET titre='Principles of Electrical Machines (3e édition)', auteur='P. C. Sen', editeur='Wiley', annee=NULL, resume='Principes des machines électriques.', couverture='couv_10.jpg' WHERE id=10;
+UPDATE livres SET titre='Geometrical and Trigonometric Optics', auteur='E. L. Dereniak, T. D. Dereniak', editeur=NULL, annee=NULL, resume='Optique géométrique et trigonométrique.', couverture='couv_11.jpg' WHERE id=11;
+UPDATE livres SET titre='Thermodynamics: Fundamentals and Engineering Applications', auteur='W. C. Reynolds, P. Colonna', editeur=NULL, annee=NULL, resume='Fondements et applications de la thermodynamique.', couverture='couv_12.jpg' WHERE id=12;
